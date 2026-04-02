@@ -16,6 +16,7 @@ type AnswerScreenProps = {
   GaugeChartComponent: ComponentType<Record<string, unknown>> | null;
   onBack: () => void;
   setAnswerData: React.Dispatch<React.SetStateAction<{ question: QuestionItem; answer: 'yes' | 'no' } | null>>;
+  onSubmit: () => void;
 };
 
 const formatRub = (value: number) => (
@@ -27,21 +28,26 @@ const formatRub = (value: number) => (
   </>
 );
 
-export const AnswerScreen = ({ question, answer, GaugeChartComponent, onBack, setAnswerData }: AnswerScreenProps) => {
+export const AnswerScreen = ({
+  question,
+  answer,
+  GaugeChartComponent,
+  onBack,
+  setAnswerData,
+  onSubmit,
+}: AnswerScreenProps) => {
   const stake = 100;
   const selectedCoeff = answer === 'yes' ? question.yesX : question.noX;
   const commission = Math.round(stake * 0.02);
   const winAmount = Math.round(stake * selectedCoeff);
 
   useEffect(() => {
-    window.gtag('event', '7488_event_impression', { var: 'var1', question: question.question });
+    window.gtag('event', '7554_event_impression', { var: 'var1', question: question.question });
   }, []);
 
   const submit = () => {
-    window.gtag('event', '7488_bet_click', { var: 'var1', question: question.question, answer, bet_size: String(stake) });
-    window.location.replace(
-      'alfabank://sdui_screen?screenName=InvestmentLongread&fromCurrent=true&shouldUseBottomSafeArea=true&endpoint=v1/invest-main-screen-view/investment-longread/98955%3flocation=AM%26campaignCode=GH',
-    );
+    window.gtag('event', '7554_bet_click', { var: 'var1', question: question.question, answer, bet_size: String(stake) });
+    onSubmit();
   };
 
   return (
@@ -217,7 +223,7 @@ export const AnswerScreen = ({ question, answer, GaugeChartComponent, onBack, se
               >
                 <b>{winAmount.toLocaleString('ru-RU')}</b>{' '}
                 <Typography.TitleMobile
-                  tag="h5"
+                  tag="div"
                   view="xsmall"
                   font="system"
                   color="secondary"
@@ -243,11 +249,12 @@ export const AnswerScreen = ({ question, answer, GaugeChartComponent, onBack, se
           view="primary"
           hint={
             <Typography.Text tag="span" view="secondary-large" color="primary-inverted">
-              {stake.toLocaleString('ru-RU')} ₽ кешбэка
+              {stake.toLocaleString('ru-RU')} кешбэка
             </Typography.Text>
           }
+          onClick={submit}
         >
-          <Typography.Text tag="span" view="primary-medium" color="primary-inverted" weight="medium" onClick={submit}>
+          <Typography.Text tag="span" view="primary-medium" color="primary-inverted" weight="medium">
             Поставить
           </Typography.Text>
         </Button>

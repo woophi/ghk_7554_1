@@ -6,6 +6,9 @@ const bottomBtn = style({
   width: '100%',
   padding: '12px',
   bottom: 0,
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
 });
 
 const container = style({
@@ -16,12 +19,10 @@ const container = style({
 });
 
 const box = style({
-  display: 'flex',
   padding: '1rem',
-  flexDirection: 'column',
-  gap: '1rem',
   borderRadius: '1rem',
-  backgroundColor: '#F3F4F5',
+  backgroundColor: '#FFF6EB',
+  border: '1px solid #EA8313',
 });
 
 const row = style({
@@ -285,6 +286,18 @@ globalStyle(`${gaugeWrap} > div`, {
 globalStyle(`${gaugeWrap} path`, {
   strokeLinecap: 'butt',
 });
+const bannerAccount = style({
+  padding: '1rem',
+  backgroundColor: '#F5F5F8',
+  borderRadius: '1rem',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '1rem',
+  marginTop: '6px',
+});
+const btmContent = style({
+  padding: 0,
+});
 
 export const appSt = {
   bottomBtn,
@@ -323,4 +336,6 @@ export const appSt = {
   multiplierNegative,
   fireIcon,
   emptyState,
+  bannerAccount,
+  btmContent,
 };
