@@ -154,6 +154,17 @@ export const App = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (openBs) {
+      window.gtag('event', '7554_bottomsheet_impression', { var: 'var1' });
+    }
+  }, [openBs]);
+  useEffect(() => {
+    if (view === 'buy' || view === 'buy-fast') {
+      window.gtag('event', '7554_cashback_buy_impression', { var: 'var1' });
+    }
+  }, [view]);
+
+  useEffect(() => {
     if (!LS.getItem(LSKeys.UserId, null)) {
       LS.setItem(LSKeys.UserId, Date.now());
     }
@@ -201,6 +212,7 @@ export const App = () => {
   };
 
   const submit = () => {
+    window.gtag('event', '7554_cashback_buy_click_step2', { var: 'var1', size: sum.toString() });
     window.location.replace(LINK);
   };
 
@@ -313,6 +325,7 @@ export const App = () => {
               view="secondary"
               block
               onClick={() => {
+                window.gtag('event', '7554_cashback_buy_click_step1', { var: 'var1' });
                 setOpenBs(false);
                 setView('buy');
               }}
@@ -374,6 +387,7 @@ export const App = () => {
                 block
                 style={{ backgroundColor: '#BD6A0F', color: '#FFFFFF' }}
                 onClick={() => {
+                  window.gtag('event', '7554_cashback_buy_selection_click');
                   setView('buy-fast');
                 }}
               >
